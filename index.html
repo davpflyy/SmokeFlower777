@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SmokeFlowers · Purple Tropical Poison</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#0b0a10;--panel:#15121d;--line:#2a2338;--ink:#ece6da;--mute:#a79fb5;--green:#4fae6b;--green2:#1f5a3a;--violet:#7a45a8;--violet2:#3b1f4f;--gold:#b08d57;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0a10;--ink:#ece6da}}
+:root[data-theme="dark"]{--bg:#0b0a10;--ink:#ece6da}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Cormorant Garamond",Georgia,"Times New Roman",serif;
+background-image:radial-gradient(900px 500px at 85% -5%,rgba(122,69,168,.28),transparent 60%),radial-gradient(800px 500px at -10% 30%,rgba(79,174,107,.16),transparent 60%)}
+h1,h2,h3{font-weight:500;letter-spacing:.04em;margin:0 0 .5em}
+h2{font-size:1.9rem;color:var(--ink)} h3{font-size:1.2rem;color:var(--green)}
+p{margin:.4em 0 1em;color:#d8d1e2;font-size:1.08rem}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+main,.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card p{font-size:1rem;margin:.2em 0}
+.hero{text-align:center;padding:48px 0 56px}
+.hero h1{font-size:clamp(2.2rem,8vw,4.2rem);margin:.2em 0}
+.hero h1 span{background:linear-gradient(90deg,var(--green),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{font-size:1.3rem;font-style:italic;color:var(--mute)}
+.logo-slot{width:190px;height:190px;margin:0 auto 22px;border:1.5px dashed var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;overflow:hidden;background:rgba(176,141,87,.05);color:var(--gold)}
+.logo-slot img{width:100%;height:100%;object-fit:contain}
+.logo-slot small{display:block;font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.15em;padding:0 22px;line-height:1.6}
+.art{display:flex;justify-content:center;gap:10px;margin:26px 0 4px;flex-wrap:wrap}
+.art svg{width:88px;height:auto;filter:drop-shadow(0 6px 18px rgba(122,69,168,.45))}
+.pal{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.sw{border-radius:12px;padding:46px 12px 10px;border:1px solid var(--line);font-family:"IBM Plex Mono",monospace;font-size:.7rem;color:#fff;text-shadow:0 1px 3px #000}
+ul{padding-left:1.1em;margin:.3em 0}li{margin:.3em 0;color:#d8d1e2;font-size:1.02rem}
+li::marker{color:var(--green)}
+blockquote{margin:1em 0;padding:.4em 0 .4em 18px;border-left:3px solid var(--violet);font-size:1.5rem;font-style:italic}
+.btn{display:inline-block;background:linear-gradient(90deg,var(--green2),var(--violet2));border:1px solid var(--green);color:var(--ink);text-decoration:none;padding:15px 30px;border-radius:999px;font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase}
+.btn:hover{border-color:var(--gold)}
+.cta{text-align:center}
+footer{border-top:1px solid var(--line);padding:30px 20px 40px;text-align:center;color:var(--mute);font-size:.9rem}
+footer p{font-size:.85rem;color:var(--mute)}
+#gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;
+background-image:radial-gradient(700px 400px at 80% 0,rgba(122,69,168,.35),transparent 60%),radial-gradient(600px 400px at 0 100%,rgba(79,174,107,.22),transparent 60%)}
+#gate .box{width:100%;max-width:360px;text-align:center}
+#gate input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:1rem;text-align:center;margin:14px 0 10px}
+#gate button{width:100%;cursor:pointer}
+#err{color:#e07a8a;min-height:1.4em;font-size:.95rem;margin:0}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fcf8a"/><stop offset=".55" stop-color="#2f8a52"/><stop offset="1" stop-color="#5b2f86"/></linearGradient>
+<symbol id="bud" viewBox="0 0 100 130">
+<path d="M50 4C70 22 88 40 86 70 84 100 66 122 50 126 34 122 16 100 14 70 12 40 30 22 50 4Z" fill="url(#gb)"/>
+<g fill="#3fa062" opacity=".9"><circle cx="40" cy="40" r="13"/><circle cx="62" cy="48" r="14"/><circle cx="34" cy="70" r="14"/><circle cx="64" cy="78" r="14"/><circle cx="48" cy="98" r="13"/></g>
+<g fill="#7a45a8" opacity=".75"><circle cx="50" cy="26" r="10"/><circle cx="48" cy="60" r="12"/><circle cx="28" cy="94" r="9"/><circle cx="72" cy="100" r="9"/></g>
+<g stroke="#e8a15a" stroke-width="2" stroke-linecap="round" fill="none"><path d="M44 34c-4-6-8-8-10-8M64 40c4-4 8-6 10-5M30 64c-5-1-9 0-11 3M70 72c5-2 9-1 11 2M50 92c-3 5-4 9-3 12M52 52c4-3 6-6 6-9"/></g>
+</symbol>
+<symbol id="leaf" viewBox="-60 -60 120 120">
+<g fill="currentColor">
+<path id="lf" d="M0 0C-7-14-5-36 0-54 5-36 7-14 0 0Z"/>
+<path d="M0 0C-7-14-5-36 0-54 5-36 7-14 0 0Z" transform="rotate(-32) scale(.95)"/>
+<path d="M0 0C-7-14-5-36 0-54 5-36 7-14 0 0Z" transform="rotate(32) scale(.95)"/>
+<path d="M0 0C-7-14-5-36 0-54 5-36 7-14 0 0Z" transform="rotate(-64) scale(.78)"/>
+<path d="M0 0C-7-14-5-36 0-54 5-36 7-14 0 0Z" transform="rotate(64) scale(.78)"/>
+<path d="M0 0C-7-14-5-36 0-54 5-36 7-14 0 0Z" transform="rotate(-95) scale(.55)"/>
+<path d="M0 0C-7-14-5-36 0-54 5-36 7-14 0 0Z" transform="rotate(95) scale(.55)"/>
+<rect x="-1.5" y="0" width="3" height="22" rx="1.5"/>
+</g>
+</symbol>
+</defs>
+</svg>
+
+<div id="gate">
+<div class="box">
+<svg width="64" height="64" style="color:var(--green)"><use href="#leaf"/></svg>
+<p class="mono">Acceso privado</p>
+<h2>SmokeFlowers</h2>
+<form id="gf" onsubmit="return false">
+<input id="pw" type="password" placeholder="Clave de acceso" autocomplete="off" aria-label="Clave de acceso">
+<button class="btn" id="go" type="submit">Entrar</button>
+</form>
+<p id="err" role="alert"></p>
+<p style="font-size:.85rem;color:var(--mute)">Solo para clientes privados mayores de 18 años.</p>
+</div>
+</div>
+
+<div id="site" class="hidden">
+<main>
+
+<header class="hero">
+<div class="logo-slot" id="logoSlot" title="Insertar logo" role="button" tabindex="0">
+<small id="logoHint">ESPACIO PARA EL LOGO<br>SMOKEFLOWERS<br>(toca para previsualizar)</small>
+</div>
+<input type="file" id="logoFile" accept="image/*" class="hidden">
+<p class="mono">Edición limitada · Clientes privados</p>
+<h1><span>SmokeFlowers</span></h1>
+<p class="tag">El morado no se fabrica, se espera.</p>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 100 130"><use href="#bud"/></svg>
+<svg viewBox="-60 -60 120 120" style="color:var(--green);width:88px"><use href="#leaf"/></svg>
+<svg viewBox="0 0 100 130" style="transform:scale(1.12)"><use href="#bud"/></svg>
+<svg viewBox="-60 -60 120 120" style="color:var(--violet);width:88px"><use href="#leaf"/></svg>
+<svg viewBox="0 0 100 130"><use href="#bud"/></svg>
+</div>
+<p style="max-width:560px;margin:22px auto 0">Distribución de la cepa <b>Purple Tropical Poison</b>: pocas plantas, una cosecha, frascos numerados.</p>
+<p style="margin-top:22px"><a class="btn" href="#contacto">Solicitar información</a></p>
+</header>
+
+<section id="producto">
+<p class="mono">Disponible ahora</p>
+<h2>Purple Tropical Poison</h2>
+<div class="grid">
+<div class="card"><h3>Flor morada</h3><p>Una cepa de tonalidades violeta, seleccionada para quienes aprecian lo poco común.</p></div>
+<div class="card"><h3>Edición limitada</h3><p>Producción pequeña y numerada. Cuando se agota un lote, se agota.</p></div>
+<div class="card"><h3>Presentación cuidada</h3><p>Empaque pensado como un regalo: sobrio, discreto y de colección.</p></div>
+<div class="card"><h3>Atención privada</h3><p>Trato directo y personalizado, solo para clientes privados.</p></div>
+</div>
+</section>
+
+<section id="proximamente" class="cta">
+<p class="mono">Próximamente</p>
+<h2>Más flores en camino</h2>
+<p>Purple Tropical Poison es solo el comienzo. Pronto llegarán nuevas variedades a la colección.</p>
+<div class="art" aria-hidden="true" style="opacity:.55">
+<svg viewBox="0 0 100 130" style="filter:grayscale(.6) drop-shadow(0 6px 18px rgba(79,174,107,.4))"><use href="#bud"/></svg>
+<svg viewBox="0 0 100 130" style="filter:grayscale(.6) drop-shadow(0 6px 18px rgba(79,174,107,.4))"><use href="#bud"/></svg>
+<svg viewBox="0 0 100 130" style="filter:grayscale(.6) drop-shadow(0 6px 18px rgba(79,174,107,.4))"><use href="#bud"/></svg>
+</div>
+</section>
+
+<section id="contacto" class="cta">
+<p class="mono">Atención personalizada</p>
+<h2>Cuadremos tu pedido</h2>
+<p>Escríbenos por WhatsApp para más información, disponibilidad del lote y para cerrar el proceso contigo directamente.</p>
+<p style="margin-top:24px"><a class="btn" id="wa" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a></p>
+</section>
+
+</main>
+<footer>
+<div class="art" aria-hidden="true" style="margin:0 0 8px"><svg viewBox="-60 -60 120 120" style="color:var(--green);width:44px"><use href="#leaf"/></svg></div>
+<b style="color:var(--ink)">SmokeFlowers</b> · una casa de <b style="color:var(--ink)">Antocianina Society</b>
+<p>Contenido exclusivo para adultos mayores de 18 años. La venta y el envío están sujetos a la normativa vigente de cada jurisdicción. Consume con responsabilidad.</p>
+</footer>
+</div>
+
+<script>
+// ====== EDITA AQUÍ ======
+var WA_NUMBER = "573103676834"; // número con código de país, sin + ni espacios
+var WA_TEXT = "Hola, quiero información sobre SmokeFlowers · Purple Tropical Poison.";
+var KEY_HASH = "d5bc73394e3ef456d7abfa778823019c13a1523b1bc715e2e35e04ede357f469";
+// ========================
+function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")})}
+function unlock(){document.getElementById("gate").classList.add("hidden");document.getElementById("site").classList.remove("hidden");window.scrollTo(0,0);try{sessionStorage.setItem("sf_ok","1")}catch(e){}}
+document.getElementById("wa").href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(WA_TEXT);
+try{if(sessionStorage.getItem("sf_ok")==="1")unlock()}catch(e){}
+document.getElementById("gf").addEventListener("submit",function(){
+ var v=document.getElementById("pw").value;
+ sha(v).then(function(h){if(h===KEY_HASH){unlock()}else{document.getElementById("err").textContent="Clave incorrecta.";}})
+ .catch(function(){document.getElementById("err").textContent="No se pudo verificar la clave en este navegador.";});
+});
+var slot=document.getElementById("logoSlot"),file=document.getElementById("logoFile");
+slot.addEventListener("click",function(){file.click()});
+slot.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();file.click()}});
+file.addEventListener("change",function(){var f=file.files&&file.files[0];if(!f)return;var r=new FileReader();r.onload=function(){slot.innerHTML='<img alt="Logo SmokeFlowers" src="'+r.result+'">';slot.style.borderStyle="solid"};r.readAsDataURL(f)});
+</script>
+</body>
+</html>
